@@ -3,52 +3,330 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Platform Demo</title>
+    <title>My Skills Directory</title>
     <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
         }
-        .container {
-            text-align: center;
+
+        body {
+            font-family: 'Space Mono', 'Courier New', monospace;
+            background: #FFFEF0;
+            min-height: 100vh;
             padding: 2rem;
         }
-        h1 { font-size: 3rem; margin-bottom: 1rem; }
-        p { font-size: 1.2rem; opacity: 0.9; margin-bottom: 2rem; }
-        .platform {
-            display: inline-block;
-            padding: 0.5rem 1.5rem;
-            background: rgba(255,255,255,0.2);
-            border-radius: 999px;
-            font-weight: 600;
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
         }
-        .time { margin-top: 2rem; opacity: 0.7; font-size: 0.9rem; }
+
+        /* Neo-Brutalism Header */
+        header {
+            background: #FFE566;
+            border: 4px solid #000;
+            box-shadow: 8px 8px 0 #000;
+            padding: 2rem;
+            margin-bottom: 3rem;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 3rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: -2px;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            margin-top: 0.5rem;
+            font-weight: 500;
+        }
+
+        /* Skills Grid */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 1.5rem;
+        }
+
+        /* Skill Card - Neo-Brutalism Style */
+        .skill-card {
+            background: #fff;
+            border: 4px solid #000;
+            box-shadow: 6px 6px 0 #000;
+            padding: 1.5rem;
+            transition: all 0.15s ease;
+            position: relative;
+        }
+
+        .skill-card:hover {
+            transform: translate(-3px, -3px);
+            box-shadow: 9px 9px 0 #000;
+        }
+
+        .skill-card::before {
+            content: attr(data-index);
+            position: absolute;
+            top: -12px;
+            left: 12px;
+            background: #000;
+            color: #fff;
+            font-size: 0.75rem;
+            font-weight: bold;
+            padding: 2px 8px;
+        }
+
+        .skill-name {
+            font-size: 1.4rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .skill-tag {
+            display: inline-block;
+            font-size: 0.65rem;
+            padding: 3px 8px;
+            border: 2px solid #000;
+            font-weight: 700;
+        }
+
+        .skill-desc {
+            font-size: 0.95rem;
+            line-height: 1.5;
+            color: #333;
+        }
+
+        /* Color Variants */
+        .skill-card:nth-child(6n+1) { background: #FF6B6B; }
+        .skill-card:nth-child(6n+2) { background: #4ECDC4; }
+        .skill-card:nth-child(6n+3) { background: #FFE66D; }
+        .skill-card:nth-child(6n+4) { background: #95E1D3; }
+        .skill-card:nth-child(6n+5) { background: #DDA0DD; }
+        .skill-card:nth-child(6n+6) { background: #87CEEB; }
+
+        /* Footer */
+        footer {
+            margin-top: 3rem;
+            padding: 1.5rem;
+            background: #000;
+            color: #fff;
+            border: 4px solid #000;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        footer a {
+            color: #FFE566;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        .platform-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            margin: 0 4px;
+            border: 2px solid #fff;
+            font-size: 0.8rem;
+        }
+
+        /* Stats Bar */
+        .stats-bar {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin: 1.5rem 0;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            background: #000;
+            color: #fff;
+            padding: 0.5rem 1rem;
+            border: 3px solid #000;
+            font-weight: bold;
+        }
+
+        .stat-item span {
+            color: #FFE566;
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2rem; }
+            .skills-grid { grid-template-columns: 1fr; }
+            body { padding: 1rem; }
+        }
     </style>
 </head>
 <body>
     <div class="container">
-        <h1>Hello from the Edge</h1>
-        <p>这个页面正在通过全球 CDN 加速</p>
-        <span class="platform" id="platform">检测中...</span>
-        <div class="time" id="time"></div>
-    </div>
-    <script>
-        // 显示当前时间
-        document.getElementById('time').textContent = '页面加载时间: ' + new Date().toLocaleString('zh-CN');
+        <header>
+            <h1>Claude Skills</h1>
+            <p class="subtitle">My Personal AI Toolkit</p>
+            <div class="stats-bar">
+                <div class="stat-item"><span>17</span> Skills</div>
+                <div class="stat-item">Last Updated: <span>2026-01-28</span></div>
+            </div>
+        </header>
 
-        // 检测部署平台
-        const host = window.location.hostname;
-        let platform = '本地开发';
-        if (host.includes('vercel')) platform = 'Vercel';
-        else if (host.includes('pages.dev')) platform = 'Cloudflare Pages';
-        else if (host.includes('cloudflare')) platform = 'Cloudflare Pages';
-        document.getElementById('platform').textContent = platform;
-    </script>
+        <div class="skills-grid">
+            <div class="skill-card" data-index="01">
+                <div class="skill-name">
+                    KOL-info-collect
+                    <span class="skill-tag">Telegram</span>
+                </div>
+                <p class="skill-desc">获取 Telegram 勃勃投资群聊天记录并用 AI 总结。支持时间范围和话题过滤。</p>
+            </div>
+
+            <div class="skill-card" data-index="02">
+                <div class="skill-name">
+                    chat-to-supabase
+                    <span class="skill-tag">Database</span>
+                </div>
+                <p class="skill-desc">自然语言查询 Supabase 数据库，自动生成并执行 SQL。支持 AI50 和 PersonalDigitalCenter 两个项目。</p>
+            </div>
+
+            <div class="skill-card" data-index="03">
+                <div class="skill-name">
+                    dida-auto-worker
+                    <span class="skill-tag">Automation</span>
+                </div>
+                <p class="skill-desc">自动扫描滴答清单任务，识别可自动完成的任务并执行。AI 自主判断任务类型。</p>
+            </div>
+
+            <div class="skill-card" data-index="04">
+                <div class="skill-name">
+                    eas-testflight
+                    <span class="skill-tag">iOS</span>
+                </div>
+                <p class="skill-desc">将 Expo/React Native 项目通过 EAS Build 构建 iOS 包并提交到 TestFlight。支持从零配置 EAS、构建、提交全流程。</p>
+            </div>
+
+            <div class="skill-card" data-index="05">
+                <div class="skill-name">
+                    futu-trades
+                    <span class="skill-tag">Finance</span>
+                </div>
+                <p class="skill-desc">查询富途证券最近的交易记录、持仓和账户信息。需要本地运行 FutuOpenD 服务。</p>
+            </div>
+
+            <div class="skill-card" data-index="06">
+                <div class="skill-name">
+                    nanobanana-draw
+                    <span class="skill-tag">AI Art</span>
+                </div>
+                <p class="skill-desc">使用 Nanobanana (Gemini 3 Pro Image) 生成图片，支持中英文描述自然语言画图。</p>
+            </div>
+
+            <div class="skill-card" data-index="07">
+                <div class="skill-name">
+                    openrouter-chat
+                    <span class="skill-tag">LLM</span>
+                </div>
+                <p class="skill-desc">在本地通过 OpenRouter API 调用多模型，支持单轮/多轮消息、系统提示词和结构化输出。</p>
+            </div>
+
+            <div class="skill-card" data-index="08">
+                <div class="skill-name">
+                    pain-point-research
+                    <span class="skill-tag">Research</span>
+                </div>
+                <p class="skill-desc">基于 Reddit 深度挖掘用户真实痛点和需求。适用于 YouTube 选题调研、AI 产品机会发现、市场需求验证等场景。</p>
+            </div>
+
+            <div class="skill-card" data-index="09">
+                <div class="skill-name">
+                    pdf2markdown
+                    <span class="skill-tag">Document</span>
+                </div>
+                <p class="skill-desc">使用 MinerU 将 PDF 等文档转换为 Markdown/JSON 格式，支持表格、公式、图片提取，109 种语言 OCR。</p>
+            </div>
+
+            <div class="skill-card" data-index="10">
+                <div class="skill-name">
+                    perplexity-research
+                    <span class="skill-tag">Search</span>
+                </div>
+                <p class="skill-desc">基于 Perplexity 进行网络深度调研和实时搜索。支持快速搜索和深度研究两种模式。</p>
+            </div>
+
+            <div class="skill-card" data-index="11">
+                <div class="skill-name">
+                    projects
+                    <span class="skill-tag">Workflow</span>
+                </div>
+                <p class="skill-desc">查看和管理项目状态，追踪最近的 coding 活动。支持 inbox/wip/polish/published/archive 工作流。</p>
+            </div>
+
+            <div class="skill-card" data-index="12">
+                <div class="skill-name">
+                    research-by-reddit
+                    <span class="skill-tag">Research</span>
+                </div>
+                <p class="skill-desc">基于 Reddit API 进行深度调研并生成研究报告。支持搜索、获取帖子、评论分析、情感分析等。</p>
+            </div>
+
+            <div class="skill-card" data-index="13">
+                <div class="skill-name">
+                    social-media-download
+                    <span class="skill-tag">Media</span>
+                </div>
+                <p class="skill-desc">下载社交媒体内容（小红书、X/Twitter、抖音），包括视频、图片、元数据和评论。</p>
+            </div>
+
+            <div class="skill-card" data-index="14">
+                <div class="skill-name">
+                    social-media-publish
+                    <span class="skill-tag">Media</span>
+                </div>
+                <p class="skill-desc">统一社交媒体发布工具 - 支持 X (Twitter)、小红书、B站。一次创作，多平台分发。</p>
+            </div>
+
+            <div class="skill-card" data-index="15">
+                <div class="skill-name">
+                    speech-recognition
+                    <span class="skill-tag">ASR</span>
+                </div>
+                <p class="skill-desc">火山引擎语音识别工具。通过豆包大模型将音频/视频文件转换为文字，支持多种识别模式。</p>
+            </div>
+
+            <div class="skill-card" data-index="16">
+                <div class="skill-name">
+                    volc-tts
+                    <span class="skill-tag">TTS</span>
+                </div>
+                <p class="skill-desc">火山引擎（豆包）语音合成 TTS。将文本转换为语音，支持多种音色、语速调节、多种音频格式。</p>
+            </div>
+
+            <div class="skill-card" data-index="17">
+                <div class="skill-name">
+                    volcengine-asr
+                    <span class="skill-tag">ASR</span>
+                </div>
+                <p class="skill-desc">火山引擎 ASR 语音识别服务。支持音频/视频文件转文字，输出带时间戳的字幕格式（SRT/VTT/TXT）。</p>
+            </div>
+        </div>
+
+        <footer>
+            <p>Deployed on
+                <span class="platform-badge">Vercel</span> &
+                <span class="platform-badge">Cloudflare Pages</span>
+            </p>
+            <p style="margin-top: 0.5rem;">
+                <a href="https://github.com/Leoyishou/platform-demo">View Source</a>
+            </p>
+        </footer>
+    </div>
 </body>
 </html>
